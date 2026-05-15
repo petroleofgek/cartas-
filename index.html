@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cartinhas 💌</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+background:black;
+font-family:Arial;
+overflow:hidden;
+}
+
+.container{
+position:relative;
+width:100vw;
+height:100vh;
+}
+
+/* IMAGENS */
+
+.capa{
+width:100%;
+height:100%;
+object-fit:contain;
+background:black;
+}
+
+/* BOTÕES */
+
+.botao{
+position:absolute;
+bottom:90px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 30px;
+border:none;
+border-radius:20px;
+font-size:18px;
+background:white;
+color:black;
+cursor:pointer;
+}
+
+#botaoEntendi{
+display:none;
+}
+
+/* SENHA */
+
+.senha-box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:20px;
+display:none;
+text-align:center;
+width:280px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:18px;
+text-align:center;
+}
+
+.confirmar{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:15px;
+background:black;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.erro{
+color:red;
+font-size:30px;
+margin-top:10px;
+display:none;
+}
+
+/* ÁREA DAS CARTAS */
+
+#cartinhas{
+display:none;
+width:100%;
+height:100%;
+overflow-y:auto;
+padding-top:30px;
+box-sizing:border-box;
+background:#fff0f3;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:20px;
+}
+
+/* ENVELOPES */
+
+.envelope{
+background:white;
+width:110px;
+height:80px;
+position:relative;
+margin:auto;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:11px;
+padding:10px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+overflow:hidden;
+}
+
+.envelope::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:50%;
+background:#f5f5f5;
+clip-path:polygon(0 0, 50% 100%, 100% 0);
+}
+
+.envelope::after{
+content:"❤";
+position:absolute;
+bottom:6px;
+font-size:16px;
+color:red;
+}
+
+/* CARTA ABERTA */
+
+#cartaAberta{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+justify-content:center;
+align-items:center;
+}
+
+#imagemCarta{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+/* BOTÃO VOLTAR */
+
+#voltar{
+position:absolute;
+top:20px;
+left:20px;
+padding:10px 20px;
+border:none;
+border-radius:15px;
+background:white;
+color:black;
+font-size:16px;
+cursor:pointer;
+z-index:10;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- IMAGEM PRINCIPAL -->
+<img src="home.jpg" class="capa" id="imagemPrincipal">
+
+<!-- BOTÃO INÍCIO -->
+<button class="botao" id="botaoInicio" onclick="abrirSenha()">
+Aperte para começar 💌
+</button>
+
+<!-- BOTÃO ENTENDI -->
+<button class="botao" id="botaoEntendi" onclick="abrirCartinhas()">
+Entendi 💌
+</button>
+
+<!-- SENHA -->
+<div class="senha-box" id="senhaBox">
+
+<h2>Digite a senha ✨</h2>
+
+<p>Dica: dia que conversamos pela primeira vez 💭</p>
+
+<input type="password" id="senha">
+
+<br>
+
+<button class="confirmar" onclick="verificarSenha()">
+Desbloquear
+</button>
+
+<div class="erro" id="erro">
+✖
+</div>
+
+</div>
+
+<!-- MENU DAS CARTINHAS -->
+
+<div id="cartinhas">
+
+<div class="grid">
+
+<div class="envelope" onclick="abrirCarta('carta01.jpg')">
+Abra quando sentir saudades
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta02.jpg')">
+Abra quando estiver triste
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta03.jpg')">
+Abra quando estiver feliz
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta04.jpg')">
+Abra quando quiser
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta05.jpg')">
+Abra quando chorar
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta06.jpg')">
+Abra quando brigarmos
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta07.jpg')">
+Abra quando duvidar se eu te amo
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta08.jpg')">
+Abra quando sentir que falhou
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta09.jpg')">
+Abra quando conquistar algo
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta10.jpg')">
+Abra quando se sentir desmotivado
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta11.jpg')">
+Abra quando precisar de um abraço
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta12.jpg')">
+Abra quando estiver tendo um dia ruim
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta13.jpg')">
+Abra quando for dia 20/05/2026
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta14.jpg')">
+Abra quando for dia 26/05/2026
+</div>
+
+<div class="envelope" onclick="abrirCarta('carta15.jpg')">
+Abra quando chegar de um dia bem exausto do trabalho
+</div>
+
+</div>
+
+</div>
+
+<!-- CARTA ABERTA -->
+
+<div id="cartaAberta">
+
+<button id="voltar" onclick="fecharCarta()">
+Voltar 💌
+</button>
+
+<img id="imagemCarta" src="">
+
+</div>
+
+</div>
+
+<script>
+
+function abrirSenha(){
+document.getElementById("senhaBox").style.display = "block";
+}
+
+function verificarSenha(){
+
+let senha = document.getElementById("senha").value;
+
+if(senha == "2009"){
+
+document.getElementById("imagemPrincipal").src = "subcapa.jpg";
+
+document.getElementById("senhaBox").style.display = "none";
+
+document.getElementById("botaoInicio").style.display = "none";
+
+document.getElementById("botaoEntendi").style.display = "block";
+
+}
+
+else{
+
+document.getElementById("erro").style.display = "block";
+
+}
+
+}
+
+function abrirCartinhas(){
+
+document.getElementById("imagemPrincipal").style.display = "none";
+
+document.getElementById("botaoEntendi").style.display = "none";
+
+document.getElementById("cartinhas").style.display = "block";
+
+}
+
+function abrirCarta(nomeCarta){
+
+document.getElementById("cartaAberta").style.display = "flex";
+
+document.getElementById("imagemCarta").src = nomeCarta;
+
+}
+
+function fecharCarta(){
+
+document.getElementById("cartaAberta").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
